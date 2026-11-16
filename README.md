@@ -7,7 +7,7 @@ and artwork running past the trim, not Strange Eons' mirrored card edges.
 
 The original components are untouched: the bleed versions are added alongside them.
 
-**[⬇ Download the latest version](https://github.com/WebDevSimplified/lotr-lcg-strange-eons-bleed-plugin/releases/latest/download/TheLordOfTheRingsLCG-Bleed.seext)**
+**[Install Steps](#install)**
 · [All releases and changes](https://github.com/WebDevSimplified/lotr-lcg-strange-eons-bleed-plugin/releases)
 
 ![Burden Objective: scan, this plug-in and the original plug-in side by side](docs/images/objective-burden.jpg)
@@ -20,11 +20,28 @@ The original components are untouched: the bleed versions are added alongside th
 
 ## Install
 
+There are 2 ways to install this plugin:
+
+### Within Strange Eons
+
+The easiest way is to install the plugin directly inside Strange Eons.
+
+1. Make sure you have the [latest beta version of Strange Eons](https://strangeeons.org/) installed.
+2. Select **Toolbox → Manage Plug-ins**
+3. Search for _The Lord of the Rings LCG, print bleed_
+4. Click **Download and Install**
+5. Restart Strange Eons
+
+### Direct Download
+
+If you do not see the plugin in Strange Eons, or cannot download through Strange Eons use this direct method instead.
+
 1. Download `TheLordOfTheRingsLCG-Bleed.seext` from the
    [latest release](https://github.com/WebDevSimplified/lotr-lcg-strange-eons-bleed-plugin/releases/latest).
-2. In Strange Eons, choose **Toolbox → Manage Plug-ins → Open Plug-in Folder**.
-3. Copy `TheLordOfTheRingsLCG-Bleed.seext` into that folder.
-4. Restart Strange Eons.
+    - [Direct Download](https://github.com/WebDevSimplified/lotr-lcg-strange-eons-bleed-plugin/releases/latest/download/TheLordOfTheRingsLCG-Bleed.seext)
+3. In Strange Eons, choose **Toolbox → Manage Plug-ins → Open Plug-in Folder**.
+4. Copy `TheLordOfTheRingsLCG-Bleed.seext` into that folder.
+5. Restart Strange Eons.
 
 To **update**, do the same with the newer file, replacing the old one. To get
 notified of new versions, use **Watch → Custom → Releases** at the top of this page.
