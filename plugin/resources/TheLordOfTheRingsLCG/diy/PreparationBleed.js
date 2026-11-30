@@ -82,6 +82,8 @@ function createInterface( diy, editor, sheet ){
 		@LRL-Artist,'newline,split',
 		Artist_text,'growx',
 		PortraitMirrorButton(),'split',
+		@LRL-Bleed-MirrorEdges,'newline,split',
+		MirrorEdgesControl(diy,editor,PORTRAIT,[0]),'',
 		separator(),'newline,growx'
 	);
 	PortraitTab.addToEditor(editor,@LRL-Portrait);
@@ -190,7 +192,7 @@ function createBackPainter( diy, sheet ){
 }
 function paintFront( g, diy, sheet ){
 /* PORTRAIT */
-	PortraitList[PORTRAIT].paint(g,sheet.getRenderTarget());
+	paintPortraitArt(g,diy,sheet,PortraitList[PORTRAIT]);
 /* TEMPLATE */
 	sheet.paintTemplateImage(g);
 /* ICONS */
@@ -226,6 +228,7 @@ function paintBack( g, diy, sheet ){
 /*FINISH*/
 	saveLocalized(diy);
 }
+useLibrary('res://TheLordOfTheRingsLCG-Bleed/portrait-art.js');
 if(sourcefile == 'Quickscript'){
 	useLibrary('project:TheLordOfTheRingsLCG/resources/TheLordOfTheRingsLCG/diy/LRL-library.js');
 	Settings.shared.addSettingsFrom('TheLordOfTheRingsLCG/settings/'+Card+'.settings');

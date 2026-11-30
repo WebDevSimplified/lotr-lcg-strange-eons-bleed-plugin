@@ -156,12 +156,16 @@ function createInterface( diy, editor, sheet ){
 		Artist_text,'growx',
 		PortraitMirrorButton(),'split',
 		QuestTint_list,'split',
+		@LRL-Bleed-MirrorEdges,'newline,split',
+		MirrorEdgesControl(diy,editor,PORTRAIT,[0,1]),'',
 		separator(),'newline,growx',
 		PortraitBack_panel,'newline,growx',
 		@LRL-Artist,'newline,split',
 		ArtistBack_text,'growx',
 		PortraitBackMirror_button,'split',
 		PortraitShare_button,'split',
+		@LRL-Bleed-MirrorEdges,'newline,split',
+		MirrorEdgesControl(diy,editor,PORTRAITBACK,[1]),'',
 		separator(),'newline,growx'
 	);
 	PortraitTab.addToEditor(editor,@LRL-Portrait);
@@ -338,6 +342,8 @@ function paintFront( g, diy, sheet ){
 			}else{
 				imageTinted = questTint(diy) == 'new' ? createPrintedSepiaImage(imageTinted) : createSepiaImage(imageTinted);
 			}
+			// The tinted art, with its edges mirrored into the bleed if they stop just short of it.
+			if(!paintMirroredPortraitArt(g,diy,sheet,PortraitList[PORTRAIT],imageTinted)){
 			var Region = String($QuestBleed-Portrait-portrait-clip-region).split(',');
 			var AT = java.awt.geom.AffineTransform;	
 			var transform =	AT.getTranslateInstance(
@@ -347,8 +353,9 @@ function paintFront( g, diy, sheet ){
 			transform.concatenate(AT.getScaleInstance(imageScale,imageScale));
 			transform.concatenate(AT.getRotateInstance(-imageRotation * Math.PI/180,imageTinted.width/2,imageTinted.height/2));
 			g.drawImage(imageTinted,transform,null);
+			}
 		}else{
-			PortraitList[PORTRAIT].paint(g,sheet.getRenderTarget());
+			paintPortraitArt(g,diy,sheet,PortraitList[PORTRAIT]);
 		}
 	}
 /* TEMPLATE */
@@ -415,9 +422,9 @@ function paintBack( g, diy, sheet ){
 		sheet.paintPortrait(g);
 	}else{
 		if(diy.settings.getBoolean('PortraitShare',false)){
-			PortraitList[PORTRAIT].paint(g,sheet.getRenderTarget());
+			paintPortraitArt(g,diy,sheet,PortraitList[PORTRAIT]);
 		}else{
-			PortraitList[PORTRAITBACK].paint(g,sheet.getRenderTarget());
+			paintPortraitArt(g,diy,sheet,PortraitList[PORTRAITBACK]);
 		}
 	}
 /* TEMPLATE */
@@ -481,6 +488,7 @@ function paintBack( g, diy, sheet ){
 /*FINISH*/
 	saveLocalized(diy);
 }
+useLibrary('res://TheLordOfTheRingsLCG-Bleed/portrait-art.js');
 if(sourcefile == 'Quickscript'){
 	useLibrary('project:TheLordOfTheRingsLCG/resources/TheLordOfTheRingsLCG/diy/LRL-library.js');
 	Settings.shared.addSettingsFrom('TheLordOfTheRingsLCG/settings/'+Card+'.settings');
