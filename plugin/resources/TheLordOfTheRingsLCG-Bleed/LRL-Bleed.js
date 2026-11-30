@@ -14,4 +14,25 @@ function initialize(){
 	game.masterSettings.addSettingsFrom('TheLordOfTheRingsLCG-Bleed/bleed.settings');
 
 	ClassMap.add('TheLordOfTheRingsLCG-Bleed/bleed.classmap');
+	try{
+		registerPreferences();
+	}catch(ex){
+		Error.handleUncaught(ex);
+	}
+}
+// The plug-in's preferences category: the Portrait bleed default, which each
+// card's Portrait tab can override (see portrait-art.js).
+function registerPreferences(){
+	importClass(ca.cgjennings.apps.arkham.dialog.prefs.FillInPreferenceCategory);
+	importClass(ca.cgjennings.apps.arkham.dialog.prefs.Preferences);
+	var pc = new FillInPreferenceCategory(@LRL-Bleed-preferences,'TheLordOfTheRingsLCG/ui/LRL.png');
+	pc.heading(@LRL-Bleed-preferences-heading);
+	pc.label(@LRL-Bleed-PortraitBleed); pc.join();
+	pc.addDropDown(
+		'LRL-Bleed-PortraitBleed',
+		[@LRL-Bleed-PortraitBleed-None,@LRL-Bleed-PortraitBleed-MirrorEdges],
+		['None','MirrorEdges']
+	);
+	pc.addTip(@LRL-Bleed-PortraitBleed-tip);
+	Preferences.registerCategory(pc);
 }

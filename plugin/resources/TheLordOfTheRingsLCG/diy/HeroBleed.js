@@ -113,6 +113,8 @@ function createInterface( diy, editor, sheet ){
 		PortraitPromo_panel,'newline,growx',
 		@LRL-Artist,'newline,split',Artist_text,'growx',
 		PortraitMirrorButton(),'split',
+		@LRL-Bleed-MirrorEdges,'newline,split',
+		MirrorEdgesControl(diy,editor,PORTRAIT,[0]),'',
 		separator(),'newline,growx'
 	);
 	PortraitTab.addToEditor(editor,@LRL-Portrait);
@@ -214,12 +216,13 @@ function paintFront( g, diy, sheet ){
 	var promo = style != 'Standard';
 /* PORTRAIT */
 	if(promo){
-		PortraitList[PORTRAITPROMO].paint(g,sheet.getRenderTarget());
+		// one Mirror edges toggle for every style: the promo art follows the standard art's
+		paintPortraitArt(g,diy,sheet,PortraitList[PORTRAITPROMO],PortraitList[PORTRAIT]);
 	}else{
 		if(typeof(SE2CARD) != 'undefined'){
 			sheet.paintPortrait(g);
 		}else{
-			PortraitList[PORTRAIT].paint(g,sheet.getRenderTarget());
+			paintPortraitArt(g,diy,sheet,PortraitList[PORTRAIT]);
 		}
 	}
 /* TEMPLATE */
@@ -410,6 +413,7 @@ function paintFront( g, diy, sheet ){
 /*FINISH*/
 	saveLocalized(diy);
 }
+useLibrary('res://TheLordOfTheRingsLCG-Bleed/portrait-art.js');
 if(sourcefile == 'Quickscript'){
 	Settings.shared.addSettingsFrom('TheLordOfTheRingsLCG/settings/'+Card+'.settings');
 	Settings.shared.addSettingsFrom('TheLordOfTheRingsLCG/LRL.settings');

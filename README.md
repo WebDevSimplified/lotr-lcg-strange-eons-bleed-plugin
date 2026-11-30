@@ -52,6 +52,20 @@ notified of new versions, use **Watch → Custom → Releases** at the top of th
 2. When exporting or printing, turn on the bleed margin and export above 150 ppi
    (300 ppi recommended) to use the full-resolution bleed frames.
 
+### Artwork that stops short of the bleed
+
+If a card's artwork reaches the trim but stops just short of the bleed edge,
+the plug-in can mirror the artwork into the gap instead of leaving it blank.
+Only the artwork is mirrored, never the frame, and only edges that fall short by
+no more than the bleed (a larger gap stays blank, so art that doesn't fit the
+card is still easy to spot). Rotated artwork isn't mirrored.
+
+- **Default for all cards:** **Edit → Preferences → LotR LCG Bleed → Portrait
+  bleed**: **None** (the default) or **Mirror edges**.
+- **Per card:** on the **Portrait** tab, **Mirror edges** is **Default** (follow
+  the preference), **Enable** or **Disable**. It's saved with the card. Hero
+  cards have one toggle for the Standard, Promo and Modern Promo styles.
+
 ### Included components
 
 Hero, Ally, Attachment, Event, Treasure, Gift, Contract, Campaign, Quest,
@@ -68,6 +82,8 @@ Presentation, Quest Sheet, Rules Card, Scenario and Set.
 
 - Bleed frames for every included card type. Artwork extends into the bleed
   wherever it reaches the card's edge.
+- Optionally, artwork that stops just short of the bleed is mirrored into it
+  (see [Artwork that stops short of the bleed](#artwork-that-stops-short-of-the-bleed)).
 
 **Closer to the printed cards** (checked against card scans)
 
