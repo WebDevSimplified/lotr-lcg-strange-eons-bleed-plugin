@@ -283,7 +283,8 @@ function paintFront( g, diy, sheet ){
 	}
 /* STATS */
 	if(style == 'ModernPromo'){
-		// threat cost: the standard hero's digits and size, in the promo's white
+		// threat cost: the standard hero's digits in the promo's white, sized so two-digit
+		// costs fit inside the holder like ALeP's
 		StatPromo_tinter.setImage(ImageUtils.get('TheLordOfTheRingsLCG/numbert/'+$ThreatCost+'.png'));
 		sheet.paintImage(g,StatPromo_tinter.getTintedImage(),'HeroBleed-ModernPromo-ThreatCost-region');
 		// stats: the standard hero's plain black digits (tinting the glowing promo digits
