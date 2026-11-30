@@ -4,6 +4,13 @@ const PortraitListKey = new Array('Portrait','Collection','CustomSphere','BodyIc
 const CARDVERSION = 2;
 //2: a\u00f1adido sheet a drawOption*
 var Body_box;
+/* Card style: 'Standard', 'Promo' or 'ModernPromo'. Cards saved before the
+   style dropdown existed only have the old 'Promo' on/off setting. */
+function heroStyle( diy ){
+	var style = String(diy.settings.get('HeroStyle',''));
+	if(style == 'Promo' || style == 'ModernPromo' || style == 'Standard') return style;
+	return diy.settings.getBoolean('Promo',false) ? 'Promo' : 'Standard';
+}
 function createTemplates( diy ){
 	diy.frontTemplateKey = 'HeroBleed-front';
 	diy.backTemplateKey = 'HeroBleed-back';
@@ -32,7 +39,12 @@ function createInterface( diy, editor, sheet ){
 	}
 	Template_list = new comboBox(combo,null);
 	Template_hsb = new HSBPanel();
-	Promo_button = new toggleButton(@LRL-promo,'',diy.settings.getBoolean('Promo',false));
+	diy.settings.set('HeroStyle',heroStyle(diy));
+	HeroStyle_list = new comboBox(new Array(
+		ListItem('Standard',@LRL-HeroBleed-Standard),
+		ListItem('Promo',@LRL-HeroBleed-Promo),
+		ListItem('ModernPromo',@LRL-HeroBleed-ModernPromo)
+	),null);
 	CustomSphere_portrait = new portraitPanel(diy,CUSTOMSPHERE,@LRL-Sphere+': '+@LRL-custom);
 	BodyIcon_portrait = new portraitPanel(diy,BODYICON,@LRL-BodyIcon+': '+@LRL-custom);
 	BodyIcon_transparency = new slider(1,10,5,[1,@LRL-high,4,@LRL-medium,7,@LRL-low,10,@LRL-opaque],null);
@@ -83,7 +95,8 @@ function createInterface( diy, editor, sheet ){
 	TemplateTab.editorTabScrolling = true;
 	TemplateTab.place(
 		separator(),'newline,growx',
-		@LRL-Template,'newline,split',Template_list,'growx,split',Promo_button,'',
+		@LRL-Template,'newline,split',Template_list,'growx',
+		@LRL-HeroBleed-style,'newline,split',HeroStyle_list,'growx',
 		separator(),'newline,growx',
 		Template_hsb,'newline,growx',
 		CustomSphere_portrait,'newline,growx',
@@ -131,7 +144,7 @@ function createInterface( diy, editor, sheet ){
 	bindings.add('Defense',Defense_list,[0]);
 	bindings.add('HitPoints',HitPoints_list,[0]);
 	bindings.add('Template',Template_list,[0]);
-	bindings.add('Promo',Promo_button,[0]);
+	bindings.add('HeroStyle',HeroStyle_list,[0]);
 	bindings.add('Template-tint',Template_hsb,[0]);
 	bindings.add('BodyIcon-transparency',BodyIcon_transparency,[0]);
 	bindings.add('Type',Type_text,[0]);
@@ -197,8 +210,10 @@ function createFrontPainter( diy, sheet ){
 //	PromoButtonListener()
 }
 function paintFront( g, diy, sheet ){
+	var style = heroStyle(diy);
+	var promo = style != 'Standard';
 /* PORTRAIT */
-	if(diy.settings.getBoolean('Promo',false)===true){
+	if(promo){
 		PortraitList[PORTRAITPROMO].paint(g,sheet.getRenderTarget());
 	}else{
 		if(typeof(SE2CARD) != 'undefined'){
@@ -209,7 +224,7 @@ function paintFront( g, diy, sheet ){
 	}
 /* TEMPLATE */
 	var hsb;
-	if(diy.settings.getBoolean('Promo',false)===true){
+	if(promo){
 		switch(String($Template)){
 		case 'Neutral':
 			TemplatePromo_tinter.setFactors(0,0.1,1);
@@ -225,7 +240,7 @@ function paintFront( g, diy, sheet ){
 			TemplatePromo_tinter.setFactors(hsb[0],0.2,1);
 			sheet.paintImage(g,TemplatePromo_tinter.getTintedImage(),'HeroBleed-Promo-sphereText-region');
 		}
-		sheet.paintImage(g,'HeroBleed-Promo-front-template',0,0);
+		sheet.paintImage(g,style == 'ModernPromo' ? 'HeroBleed-ModernPromo-front-template' : 'HeroBleed-Promo-front-template',0,0);
 		if($Template!= 'Neutral'){
 			sheet.paintImage(g,'HeroBleed-Promo-sphereDeco');
 			sheet.paintImage(g,
@@ -267,7 +282,18 @@ function paintFront( g, diy, sheet ){
 		paintIcon(CUSTOMSPHERE,g,sheet);
 	}
 /* STATS */
-	if(diy.settings.getBoolean('Promo',false)===true){
+	if(style == 'ModernPromo'){
+		// threat cost: the standard hero's digits and size, in the promo's white
+		StatPromo_tinter.setImage(ImageUtils.get('TheLordOfTheRingsLCG/numbert/'+$ThreatCost+'.png'));
+		sheet.paintImage(g,StatPromo_tinter.getTintedImage(),'HeroBleed-ModernPromo-ThreatCost-region');
+		// stats: the standard hero's plain black digits (tinting the glowing promo digits
+		// black blurs them), at the promo's digit height
+		sheet.paintImage(g,ImageUtils.get('TheLordOfTheRingsLCG/number/'+$Willpower+'.png'),'HeroBleed-ModernPromo-Willpower-region');
+		sheet.paintImage(g,ImageUtils.get('TheLordOfTheRingsLCG/number/'+$Attack+'.png'),'HeroBleed-ModernPromo-Attack-region');
+		sheet.paintImage(g,ImageUtils.get('TheLordOfTheRingsLCG/number/'+$Defense+'.png'),'HeroBleed-ModernPromo-Defense-region');
+		HitPoints_tinter.setImage(ImageUtils.get('TheLordOfTheRingsLCG/numbert/'+$HitPoints+'.png'));
+		sheet.paintImage(g,HitPoints_tinter.getTintedImage(),'HeroBleed-Promo-HitPoints-region');
+	}else if(promo){
 		StatPromo_tinter.setImage(ImageUtils.get('TheLordOfTheRingsLCG/numbert/'+$ThreatCost+'.png'));
 		sheet.paintImage(g,StatPromo_tinter.getTintedImage(),'HeroBleed-Promo-ThreatCost-region');
 		StatPromo_tinter.setImage(ImageUtils.get('TheLordOfTheRingsLCG/numbert/'+$Willpower+'.png'));
@@ -303,7 +329,7 @@ function paintFront( g, diy, sheet ){
 		);
 	}
 /* TEXTS */
-	if(diy.settings.getBoolean('Promo',false)===true){
+	if(promo){
 		if(diy.settings.getBoolean('Unique',false)===true){
 			Name_box.markupText = '<lrs>u</lrs><size 50%> <size 200%>'+$Name;
 		}else{
