@@ -86,10 +86,27 @@ Presentation, Quest Sheet, Rules Card, Scenario and Set.
 
 **Other changes**
 
+- Heroes have a style dropdown with a new **Modern Promo** layout (see below).
 - Quests have a tint dropdown with a new sepia measured from real cards (see below).
 - Nightmare cards use a black encounter set icon in their medallion.
 - Sphere medallions and the Event/Gift ring are lightly retextured.
 - New Heroes start with the standard layout rather than the promo layout.
+
+## Hero styles
+
+Hero Bleed cards come in three layouts. Choose one in the **Style** dropdown on
+the **Template** tab:
+
+| Option                 | Result                                                                                    |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| **Standard** (default) | The regular hero frame, with the stats on the scroll beside the artwork                   |
+| **Promotional**        | The original plug-in's full-art promo layout, with white stats over the artwork           |
+| **Modern Promo**       | Full art, with the threat cost and stats on a parchment scroll, as on modern promo heroes |
+
+Promotional and Modern Promo use the full-card promo portrait on the
+**Portrait** tab, so upload art that covers the whole card, bleed included.
+
+![Hero: an ALeP modern promo (left) and the Modern Promo style in Strange Eons (right)](docs/images/hero-modern-promo.jpg)
 
 ## Quest artwork sepia
 
