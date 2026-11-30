@@ -59,7 +59,7 @@ if (!ci && !dryRun) {
 
 // Version: the date, numbered when there is already a release that day.
 const now = new Date();
-const date = `${now.getUTCFullYear()}.${now.getUTCMonth()}.${now.getUTCDate()}`;
+const date = `${now.getUTCFullYear()}.${now.getUTCMonth() + 1}.${now.getUTCDate()}`;
 let tag = `v${date}`;
 for (let n = 2; succeeds("gh", ["release", "view", tag, "--repo", repository]); n++) tag = `v${date}.${n}`;
 const version = tag.slice(1);
